@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4c928">
+<title>ရှယ်မူဆယ် | Shal Muse</title>
+<style>
+:root{--yellow:#ffd43b;--green:#258b42;--red:#e34224;--ink:#242424}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Myanmar",sans-serif;color:var(--ink);background:#fffaf0}
+header{background:linear-gradient(120deg,#ffe36b,#f7c928);padding:22px 16px 26px;text-align:center}
+h1{margin:0;color:#d8321c;font-size:clamp(30px,7vw,48px)}.sub{font-weight:700;color:#247c39}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.hero{background:#fff0c5;border-radius:20px;padding:18px;text-align:center;margin-top:-8px}
+.hero h2{color:#d8321c;margin:0 0 6px}.hero p{margin:4px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 14px}
+button,.call{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer}
+.lang{background:#258b42;color:white}.call{display:block;background:#258b42;color:white;text-decoration:none;text-align:center;font-size:18px;padding:15px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid #eadfca;border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #0000000d}
+.card img{width:100%;height:220px;object-fit:cover;display:block}.body{padding:13px}.price{color:#21823c;font-weight:900}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.qty button{background:#f5d54b;min-width:35px}.qty span{display:inline-block;min-width:24px;text-align:center;font-weight:800}
+.summary{background:#fff0c5;padding:16px;border-radius:16px;margin-top:22px}.summary h3{margin-top:0}.total{font-size:24px;color:#21823c;font-weight:900}
+input,textarea{width:100%;padding:12px;border:1px solid #d9cdb6;border-radius:10px;margin:6px 0 12px;font:inherit}
+footer{text-align:center;padding:28px 12px;color:#666}
+</style>
+</head>
+<body>
+<header><h1>🌶️ ရှယ်မူဆယ်</h1><div class="sub">(ယိုးဒယားအထောင်းနှင့်အအေး) · THAI STYLE SPICY FOOD & DRINKS</div></header>
+<main class="wrap">
+<section class="hero"><h2>YUMMY & SPICY!</h2><p>အရသာရှိရှိ စပ်စပ်လေး စားချင်ရင် ရှယ်မူဆယ်ကို သတိရလိုက်ပါ။</p><p>Fresh • Delicious • Spicy ❤️</p></section>
+<div class="toolbar"><h2 id="menuTitle">အထောင်း Menu</h2><button class="lang" id="langBtn" type="button">English</button></div>
+<section class="grid" id="menu"></section>
+<section class="summary">
+<h3 id="orderTitle">🛒 အော်ဒါစာရင်း</h3><div id="orderLines">အစားအသောက် ရွေးချယ်ပါ။</div>
+<div class="row"><strong id="grandLabel">စုစုပေါင်း</strong><span class="total" id="total">0 Ks</span></div>
+<label id="nameLabel" for="customer">အမည် / Name</label><input id="customer" placeholder="အမည်">
+<label id="addressLabel" for="address">ပို့ဆောင်မည့်လိပ်စာ / Delivery address</label><textarea id="address" rows="2" placeholder="လိပ်စာ"></textarea>
+<label id="noteLabel" for="note">မှတ်ချက် / Note</label><input id="note" placeholder="အထူးမှာကြားချက်">
+<a class="call" href="tel:09779381844">📞 09779381844 — ဖုန်းခေါ်မှာယူရန်</a>
+<p style="font-size:13px;color:#666">ဖုန်းခေါ်ပြီး ရွေးချယ်ထားသော Menu၊ အရေအတွက်နှင့် လိပ်စာကို ပြောပေးပါ။ ပို့ဆောင်ခကို ဖုန်းဖြင့် အတည်ပြုပါ။</p>
+</section>
+</main>
+<footer>ရှယ်မူဆယ် · TikTok @shalmuse8890</footer>
+<script>
+const products=[
+ {my:"ကြက်ခြေထောက်ထောင်း",en:"Chicken Feet Salad",price:10000},
+ {my:"ပုဇွန်ထောင်း",en:"Spicy Shrimp Salad",price:15000},
+ {my:"ကြက်ကြောလုံးထောင်း",en:"Chicken Tendon Salad",price:10000},
+ {my:"ကြက်မဲထောင်း",en:"Spicy Chicken Salad",price:8000},
+ {my:"မုန့်ဖတ်ထောင်း",en:"Rice Noodle Salad",price:8000},
+ {my:"အပ်မှိုထောင်း",en:"Enoki Mushroom Salad",price:8000},
+ {my:"ခရုထောင်း",en:"Snail Salad",price:8000},
+ {my:"အကင်စုံထောင်း",en:"Mixed Grill Salad",price:8000},
+ {my:"ပြောင်းဖူးထောင်း",en:"Corn Salad",price:8000},
+ {my:"မာမားထောင်း",en:"Mama Noodle Salad",price:8000},
+ {my:"ပဲကြာဇံထောင်း",en:"Glass Noodle Salad",price:8000},
+ {my:"သင်္ဘောသီးထောင်း",en:"Papaya Salad",price:7000}
+];
+let english=false, quantities={};
+const money=n=>n.toLocaleString("en-US")+" Ks";
+function render(){
+ document.getElementById("menu").innerHTML=products.map((p,i)=>`<article class="card">${p.img?`<img src="${p.img}" alt="${p.en}">`:`<div style="height:12px;background:linear-gradient(90deg,#ffd43b,#258b42,#e34224)"></div>`}<div class="body"><strong>${english?p.en:p.my}</strong><div class="row"><span class="price">${money(p.price)}</span><div class="qty"><button type="button" aria-label="Decrease" onclick="change(${i},-1)">−</button><span>${quantities[i]||0}</span><button type="button" aria-label="Increase" onclick="change(${i},1)">+</button></div></div></div></article>`).join("");
+ let chosen=products.map((p,i)=>({...p,q:quantities[i]||0})).filter(p=>p.q);
+ document.getElementById("orderLines").innerHTML=chosen.length?chosen.map(p=>`<div class="row"><span>${english?p.en:p.my} × ${p.q}</span><strong>${money(p.price*p.q)}</strong></div>`).join(""):"အစားအသောက် ရွေးချယ်ပါ။";
+ let total=chosen.reduce((s,p)=>s+p.price*p.q,0);document.getElementById("total").textContent=money(total);
+}
+function change(i,n){quantities[i]=Math.max(0,(quantities[i]||0)+n);render()}
+document.getElementById("langBtn").onclick=()=>{english=!english;document.getElementById("langBtn").textContent=english?"မြန်မာ":"English";document.getElementById("menuTitle").textContent=english?"Our Menu":"အထောင်း Menu";document.getElementById("orderTitle").textContent=english?"🛒 Your Order":"🛒 အော်ဒါစာရင်း";document.getElementById("grandLabel").textContent=english?"Grand Total":"စုစုပေါင်း";document.getElementById("nameLabel").textContent=english?"Name":"အမည် / Name";document.getElementById("addressLabel").textContent=english?"Delivery address":"ပို့ဆောင်မည့်လိပ်စာ";document.getElementById("noteLabel").textContent=english?"Note":"မှတ်ချက်";render()};
+render();
+</script>
+</body></html>
